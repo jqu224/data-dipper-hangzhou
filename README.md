@@ -1,6 +1,6 @@
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/hero-zh-mobile.svg">
-  <img src="assets/readme/hero-zh.svg" alt="数据星图：从水库巡查场景，找到雨量观测所需的数据和字段" width="100%">
+  <img src="assets/readme/hero-zh.svg" alt="数据星图：从想法或数据表出发，查看充电场站运营所需的数据集和字段" width="100%">
 </picture>
 
 # 数据星图 · 杭州
