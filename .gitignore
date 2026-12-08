@@ -1,0 +1,65 @@
+# BEGIN Hackathon PUBLICATION POLICY
+# Local instructions and private material must never be published
+*.[mM][dD]
+![rR][eE][aA][dD][mM][eE].[mM][dD]
+![rR][eE][aA][dD][mM][eE].*.[mM][dD]
+*[pP][lL][aA][nN]*
+**/[dD][oO][cC]/
+**/[dD][oO][cC][sS]/
+**/[rR][eE][fF][eE][rR][eE][nN][cC][eE]/
+**/[rR][eE][fF][eE][rR][eE][nN][cC][eE][sS]/
+**/[bB][rR][iI][eE][fF][sS]/
+**/[dD][eE][cC][kK]/
+**/deliverables/
+**/.shots/
+**/.agents/
+**/.codex/
+**/.claude/
+**/.cursor/
+**/.impeccable/
+**/.superpowers/
+**/.workbuddy/
+.env
+.env.*
+!.env.example
+.DS_Store
+# Explicit public Hero exports only; do not unignore other raster images
+!/assets/readme/hero.png
+!/assets/readme/hero-zh.png
+!/assets/readme/hero-en.png
+!/assets/readme/hero-zh-mobile.png
+!/assets/readme/hero-en-mobile.png
+node_modules/
+.work/
+# END Hackathon PUBLICATION POLICY
+
+# Credentials, local tooling, caches and unpublished material
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+.npmrc
+.netrc
+credentials*.json
+service-account*.json
+secrets*.json
+*secret*.env
+.aws/
+.ssh/
+.zion-mcp/
+.github-private/
+*.log
+*.pid
+__pycache__/
+*.py[cod]
+.cache/
+coverage/
+test-results/
+playwright-report/
+secrets_report.*
+security_report/
+gitleaks.json

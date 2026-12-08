@@ -1,0 +1,12 @@
+title = "Data Dipper publication scan"
+[extend]
+useDefault = true
+
+# This 12-character public case identifier indexes a catalog entry in library-data.js.
+[[rules]]
+id = "generic-api-key"
+[[rules.allowlists]]
+description = "Exact public catalog case identifier"
+condition = "AND"
+paths = ['(^|/)discovery/library-data\.js$']
+regexes = ['^4a3b1850f297$']

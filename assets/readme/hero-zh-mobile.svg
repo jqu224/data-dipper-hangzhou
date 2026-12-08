@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 476" width="620" height="476" role="img" aria-labelledby="title desc">
+<title id="title">数据星图 · 杭州</title><desc id="desc">从水库巡查到雨量观测，再核对站点与观测时间字段的流程示意</desc>
+<rect width="100%" height="100%" fill="#162928"/><path d="M0 472H620" stroke="#f5c55c" stroke-width="8"/>
+<g font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<text x="38" y="105" font-size="64" fill="#fffbef" font-weight="700">数据星图</text>
+<text x="40" y="161" font-size="32" fill="#f5c55c">杭州 · 公共数据应用</text>
+<text x="40" y="205" font-size="24" fill="#d2deda">从业务场景找到数据集与字段</text>
+<g transform="translate(38 248)"><path d="M14 18V86H74V154H136" fill="none" stroke="#cba14e" stroke-width="3"/>
+<g fill="#ffce61" stroke="#162928" stroke-width="5"><circle cx="14" cy="18" r="10"/><circle cx="74" cy="86" r="10"/><circle cx="136" cy="154" r="10"/></g>
+<g fill="#fff9ee" font-size="28"><text x="39" y="27">水库巡查</text><text x="99" y="95">雨量观测</text><text x="161" y="163">站点 · 观测时间</text></g>
+<text x="14" y="204" fill="#bdcec7" font-size="19">案例字段示意</text></g></g></svg>

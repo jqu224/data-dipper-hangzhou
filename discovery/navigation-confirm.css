@@ -1,0 +1,62 @@
+#navigation-confirm {
+  position: fixed;
+  z-index: 50;
+  inset: auto;
+  inline-size: min(17rem, calc(100% - 24px));
+  margin: 0;
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+#navigation-confirm-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.navigation-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-block-start: 12px;
+}
+
+.navigation-confirm-actions button {
+  min-inline-size: 64px;
+  min-block-size: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.navigation-confirm-actions button:hover {
+  background: var(--selection-wash);
+}
+
+.navigation-confirm-actions button:focus-visible {
+  outline: 2px solid var(--action-ink);
+  outline-offset: 2px;
+}
+
+.navigation-confirm-actions .navigation-confirm-primary {
+  border-color: var(--action-ink);
+  background: var(--action-ink);
+  color: var(--paper);
+}
+
+.navigation-confirm-actions .navigation-confirm-primary:hover {
+  background: color-mix(in srgb, var(--action-ink), var(--ink) 18%);
+}

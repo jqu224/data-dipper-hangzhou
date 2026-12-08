@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" type="image/svg+xml" sizes="any" href="brand-mark.svg?v=20261206-gold">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>数据星图</title><link rel="stylesheet" href="style.css?v=20261207-pending-surface">
+  <link rel="stylesheet" href="primary-navigation.css?v=20261208-detail">
+  <script defer src="account-session.js?v=20261208-auth"></script><script defer src="primary-navigation.js?v=20261206-single-marker"></script>
+  <link rel="stylesheet" href="navigation-confirm.css?v=20261206-1"><script defer src="navigation-confirm.js?v=20261206-bottom-nav"></script>
+  <script defer src="welcome.js?v=20261206-entry-loading"></script>
+  <script defer src="atlas-seed.js?v=20261206-remix"></script>
+  <script defer src="atlas-case-payload.js?v=20261206-remix"></script>
+  <link rel="stylesheet" href="case-social.css?v=1"><script defer src="case-social.js?v=20261208-shared-graph"></script>
+  <script defer src="atlas-cases.js?v=20261206-remix"></script><script defer src="product-browser.js?v=20261208-shared-corners"></script><link rel="stylesheet" href="welcome.css?v=20261206-trimmed-mark"><script defer src="account-cases.js?v=20261208-detail"></script><script defer src="sms-login.js?v=20261208-auth"></script><script defer src="community.js?v=20261208-shared-corners"></script><script defer src="app.js?v=20261208-shared-corners"></script><script defer src="search.js?v=20261208-uploader-tools"></script>
+<link rel="stylesheet" href="palette.css?v=20261207-projection"><script src="palette.js?v=20261206-palette-names"></script>
+  <link rel="stylesheet" href="explorer.css?v=20261208-shared-corners">
+  <script defer src="idea-loader.js?v=20261208-leave"></script>
+<script defer src="account-menu.js?v=20261208-auth"></script>
+</head>
+<body>
+<header class="site-header"><script src="site-header.js?v=20261207-projection"></script></header>
+<aside class="sidebar" aria-label="站点导航"><div class="bar">
+  <nav class="sections" aria-label="主导航"></nav>
+  <nav id="common-cases" class="common-cases" aria-labelledby="common-cases-title">
+    <h2 id="common-cases-title">常用案例</h2>
+    <ul>
+      <li><a href="#app/water/0"><span class="common-case-name">水库工程</span><span class="common-case-detail">气候环保 · 水利工程</span></a></li>
+      <li><a href="#app/camping/1"><span class="common-case-name">高速公路网</span><span class="common-case-detail">自驾社群 · 高速服务区</span></a></li>
+      <li><a href="#app/charge-atlas/0"><span class="common-case-name">新能源充电设施</span><span class="common-case-detail">电库 · 终端盘点</span></a></li>
+      <li><a href="#app/water/1"><span class="common-case-name">流域水文监测</span><span class="common-case-detail">水库工程 · 流域观测</span></a></li>
+    </ul>
+    <button type="button" id="common-more" aria-expanded="false">更多<span aria-hidden="true"> ›</span></button>
+  </nav>
+  <nav id="map-questions" aria-label="示例问题" hidden></nav>
+  <nav id="examples" aria-label="切换示例"></nav>
+</div></aside>
+<main id="main">
+<section id="welcome" hidden aria-labelledby="welcome-title">
+  <div class="opening">
+    <canvas id="particle-field" aria-hidden="true"></canvas>
+    <div class="opening-copy"><h1 id="welcome-title" aria-label="数据应用创新"><span aria-hidden="true" class="typed">数据应用创新</span><i class="gold-caret" aria-hidden="true"></i></h1>
+      <p class="opening-summary">按场景查数据字段、样本与来源。</p>
+      <a class="enter-map" href="#map">进入数据星图 <span aria-hidden="true">→</span></a>
+    </div>
+    <button class="motion-control" type="button" aria-label="暂停粒子动画" title="暂停粒子动画">Ⅱ</button>
+  </div>
+  <h2 class="uses-heading" id="uses-title">应用方向</h2>
+  <ol id="use-directions" tabindex="-1" class="uses" role="list" aria-labelledby="uses-title">
+    <li><strong>产业分析</strong><small>查看产业分布与企业名录</small></li>
+    <li><strong>企业决策辅助</strong><small>为企业选址与市场研究核对数据</small></li>
+    <li><strong>信息服务</strong><small>查询公共资源、服务机构与办事信息</small></li>
+    <li><strong>城市辅助</strong><small>了解城市设施、运行与公共服务</small></li>
+    <li><strong>AI 应用</strong><small>把问题拆成可核对的数据字段与方案</small></li>
+  </ol>
+  <div class="welcome-signature">@ 小笼 AI</div>
+</section>
+<div id="atlas-entry-loading" hidden>
+  <div class="atlas-entry-indicator">
+    <img class="atlas-entry-mark" src="data:image/webp;base64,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" width="61" height="95" alt="">
+    <p lang="en" aria-hidden="true">Loading<span class="atlas-entry-dots"><span>.</span><span>.</span><span>.</span></span></p>
+  </div>
+</div>
+<div id="atlas-entry-status" lang="en" role="status"></div>
+<section id="mine" hidden aria-label="我的案例">
+  <div id="mine-library">
+  <h1 id="mine-title" tabindex="-1">我的案例</h1>
+  <div id="mine-auth">
+  <form id="sms-form">
+    <h2 id="sms-title">短信登录</h2>
+    <p>未注册的手机号将自动注册</p>
+    <label for="sms-phone">手机号</label>
+    <input id="sms-phone" name="telephone" type="tel" autocomplete="tel-national" inputmode="tel" pattern="1[3-9][0-9]{9}" maxlength="11" required>
+    <label for="sms-code">短信验证码</label>
+    <div class="sms-code-row">
+      <input id="sms-code" name="verification-code" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+      <button id="sms-send" type="button">获取验证码</button>
+    </div>
+    <p id="sms-status" role="status" aria-live="polite"></p>
+    <div class="sms-actions"><button id="sms-cancel" type="button">取消</button><button class="idea-primary" type="submit">登录</button></div>
+  </form>
+  </div>
+  <section id="mine-collections" hidden><h2>我的收藏</h2><div id="mine-favorites"></div><h2>我创建的</h2></section>
+  <p id="mine-status" role="status"></p><div id="mine-records"></div>
+  <button id="mine-more" hidden type="button">加载更多</button>
+  </div>
+  <article id="mine-detail" hidden>
+    <a class="case-back" href="#mine">← 返回我的案例</a>
+    <div id="mine-detail-content"></div>
+  </article>
+
+</section>
+<section id="products"></section>
+<section id="model-map" hidden aria-label="当前方向的数据星图"><div id="map-tools"></div></section>
+<section id="atlas" hidden>
+  <div class="browse-bar">
+    <a class="all-decisions" href="library.html#topics" data-confirm-navigation>查看数据主题 →</a>
+    <div id="finder" role="search"><label for="query">搜索数据集</label><input id="query" type="search" autocomplete="off" placeholder="水库、高速、充电站…" aria-controls="matches">
+      <section id="matches" hidden aria-label="数据集搜索结果"><div class="find-top"><strong id="match-count" role="status"></strong><button type="button" id="dismiss">关闭</button></div>
+        <div id="filters" aria-label="按标签筛选"></div><div id="hits"></div>
+      </section>
+    </div></div>
+  <div class="intro"><div><h1 id="plot-name"></h1><p id="question"></p></div><span id="place"></span></div>
+  <section class="space" aria-label="可连续展开的数据关系图">
+    <div class="columns" role="group" aria-label="星图展开层级">
+      <span>软件功能</span>
+      <button type="button" data-layer="model" aria-controls="plot">数据模型<i aria-hidden="true"></i></button>
+      <button type="button" data-layer="source" aria-controls="plot">数据集<i aria-hidden="true"></i></button>
+      <button type="button" data-layer="field" aria-controls="plot">预览字段<i aria-hidden="true"></i></button>
+      <button type="button" id="reset" aria-controls="plot">展开所有</button>
+    </div>
+    <div id="plot" class="plot"><svg id="edges" aria-hidden="true"></svg></div>
+    <div class="plot-foot"><span id="trail" aria-live="polite"></span></div>
+  </section>
+  <section class="inspector" id="inspector" tabindex="-1" aria-label="当前选择的详情"></section>
+</section>
+<section id="product-questions" hidden></section>
+<section id="idea" hidden aria-labelledby="idea-title">
+  <div id="idea-loading" hidden>
+    <p role="status"></p>
+    <button type="button" hidden>重试加载</button>
+  </div>
+  <div class="idea-workbench" hidden>
+    <header class="idea-toolbar" id="idea-toolbar" aria-label="对话操作">
+      <button type="button" class="idea-text-button" id="idea-new" hidden>新建方案</button>
+      <details id="idea-notebook" class="idea-disclosure">
+        <summary>已存方案</summary>
+        <div class="idea-history-panel" id="idea-history">
+          <p class="idea-note">保存的草稿和提交的方案会列在这里。</p>
+        </div>
+      </details>
+    </header>
+
+    <div id="idea-chat-viewport" class="idea-chat-viewport" role="region" aria-label="聊天内容">
+      <header class="idea-heading">
+        <h1 id="idea-title">你想探索什么？</h1>
+        <p>提出一个问题，查找公开数据，或生成一张可编辑的星图。</p>
+      </header>
+
+      <section id="idea-places" hidden aria-labelledby="idea-places-title">
+        <header class="idea-places-head">
+          <h2 id="idea-places-title" tabindex="-1"></h2>
+          <button type="button" class="idea-text-button" id="idea-places-close">收起</button>
+        </header>
+        <p id="idea-places-coverage" class="idea-note"></p>
+        <div class="idea-places-actions">
+          <p id="idea-places-official"></p>
+          <button type="button" id="idea-places-plan">生成 APP 方案</button>
+        </div>
+        <search id="idea-places-controls" class="idea-places-controls" aria-label="筛选杭州市结果">
+          <div>
+            <label for="idea-places-district">区县</label>
+            <select id="idea-places-district" name="district"></select>
+          </div>
+          <div class="idea-places-filter">
+            <label for="idea-places-text">名称或地址</label>
+            <input id="idea-places-text" name="place" type="search" autocomplete="off">
+          </div>
+          <button type="button" id="idea-places-locate" hidden>按距离排序</button>
+        </search>
+        <div id="idea-places-glm" hidden>
+          <button type="button" id="idea-places-expand" aria-describedby="idea-places-glm-note">用 GLM 优化检索</button>
+          <p class="idea-note" id="idea-places-glm-note">仅在点击后把本次搜索词发送给智谱。</p>
+          <div id="idea-places-terms" class="idea-examples" aria-label="GLM 建议检索词" hidden></div>
+          <p id="idea-places-model" class="idea-note" role="status"></p>
+        </div>
+        <p id="idea-places-status" class="idea-note" role="status"></p>
+        <p id="idea-places-location" class="idea-note" role="status"></p>
+        <ul id="idea-places-list" class="idea-places-list"></ul>
+        <button type="button" id="idea-places-more" hidden>显示更多</button>
+        <details class="idea-places-sources" open>
+          <summary>官方查询与数据来源</summary>
+          <ul id="idea-places-sources" class="idea-places-list"></ul>
+        </details>
+      </section>
+      <section id="idea-thread" aria-label="对话" hidden>
+        <div class="idea-message idea-message-user" id="idea-user-message" data-speaker="user" hidden>
+          <p class="idea-speaker">你</p>
+          <p id="idea-user-text" class="idea-bubble"></p>
+        </div>
+
+        <div class="idea-message idea-message-assistant" id="idea-proposal-message" data-speaker="assistant" hidden>
+          <p class="idea-speaker">AI 助手</p>
+          <div class="idea-bubble">
+            <p id="idea-analysis-status" class="idea-note" role="status"></p>
+            <div class="idea-bubble-actions" id="idea-analysis-actions" hidden>
+              <button type="button" id="idea-retry">重试解析</button>
+              <button type="button" id="idea-local-proposal">用本地建议</button>
+              <button type="button" id="idea-manual">手动填写</button>
+            </div>
+            <form id="idea-app-review" aria-labelledby="idea-app-review-title" hidden>
+              <h2 id="idea-app-review-title" tabindex="-1">确认 APP 信息</h2>
+              <p id="idea-proposed-description"></p>
+              <div class="idea-app-fields" id="idea-app-fields" hidden>
+                <div>
+                  <label for="idea-app-name">APP 名称</label>
+                  <input id="idea-app-name" name="app-name" type="text" maxlength="48" autocomplete="off" required>
+                </div>
+                <div>
+                  <label for="idea-app-description">一句话描述</label>
+                  <textarea id="idea-app-description" name="description" rows="2" maxlength="160" required></textarea>
+                </div>
+              </div>
+              <div class="idea-bubble-actions" id="idea-review-actions">
+                <button type="submit" class="idea-primary" id="idea-confirm">确认 App 名称</button>
+                <button type="button" id="idea-app-edit">修改</button>
+                <button type="button" id="idea-app-cancel" hidden>取消修改</button>
+              </div>
+              <p id="idea-app-feedback" class="idea-note" role="status"></p>
+            </form>
+          </div>
+        </div>
+
+        <div class="idea-message idea-message-assistant idea-message-map" data-speaker="assistant" id="idea-references" hidden>
+          <p class="idea-speaker">AI 助手</p>
+          <section class="idea-bubble" aria-labelledby="idea-references-title">
+            <div class="idea-reference-head">
+              <h2 id="idea-references-title" tabindex="-1">确认功能分类</h2>
+              <div class="idea-bubble-actions">
+                <button class="idea-primary" id="idea-from-scratch" type="button">重新检索分类</button>
+                <button type="button" id="idea-local-graph" hidden>用本地目录生成</button>
+                <button type="button" id="idea-reference-places" hidden>查看公开目录</button>
+              </div>
+            </div>
+            <p id="idea-generation-status" class="idea-note" role="status"></p>
+          </section>
+        </div>
+
+        <div class="idea-message idea-message-assistant idea-message-map" id="idea-result" data-speaker="assistant" hidden>
+          <p class="idea-speaker">AI 助手</p>
+          <section class="idea-bubble idea-result" aria-label="APP 方案">
+            <div id="idea-result-details" hidden>
+              <header class="idea-result-head">
+                <div>
+                  <h2 id="idea-result-title" tabindex="-1"></h2>
+                  <p id="idea-description-label"></p>
+                  <p class="idea-note" id="idea-result-origin" hidden>本地目录方案</p>
+                  <div class="idea-bubble-actions">
+                    <div id="idea-regenerate-actions" class="idea-regenerate-actions" hidden>
+                      <button type="button" class="idea-primary" id="idea-regenerate">用 GLM 重新生成</button>
+                      <button type="button" id="idea-regenerate-local" hidden>用本地目录生成</button>
+                    </div>
+                    <button type="button" class="idea-text-button" id="idea-result-edit" aria-controls="idea-app-review">编辑名称和描述</button>
+                  </div>
+                  <p class="idea-note" id="idea-regenerate-status" role="status"></p>
+                </div>
+                <div class="idea-actions" id="idea-actions">
+                  <button type="button" id="idea-save">保存草稿</button>
+                  <button type="button" id="idea-submit" class="idea-primary">提交到账户</button>
+                  <p id="idea-save-state" class="idea-save-state" tabindex="-1"></p>
+                  <p id="idea-save-feedback" class="idea-note" role="status"></p>
+                </div>
+              </header>
+              <section class="idea-section" aria-labelledby="idea-map-title">
+                <h3 id="idea-map-title" tabindex="-1">方案星图</h3>
+                <div id="idea-graph"></div>
+                <p id="idea-map-summary" class="idea-note"></p>
+                <div class="idea-bubble-actions"><span>是否要分析风险？</span>
+                  <button type="button" id="idea-risk-button">分析风险</button></div>
+                <div id="idea-risk-result" role="status"></div>
+              </section>
+              <details id="idea-edit-details" class="idea-section idea-edit">
+                <summary>编辑数据分类和字段</summary>
+                <div id="idea-editor"></div>
+              </details>
+              <section class="idea-section" aria-labelledby="idea-matches-title">
+                <h3 id="idea-matches-title">相似案例</h3>
+                <div id="idea-matches"></div>
+              </section>
+            </div>
+            <section id="idea-additions" class="idea-additions" aria-labelledby="idea-add-menu-title" hidden>
+              <div id="idea-add-menu">
+                <h3 id="idea-add-menu-title">你想做什么</h3>
+                <div class="idea-add-menu-actions">
+                  <button type="button" data-add-kind="dataset">添加数据集到当前灵感里</button>
+                  <button type="button" data-add-kind="category">添加数据分类到当前灵感里</button>
+                </div>
+              </div>
+              <form id="idea-add-form" aria-labelledby="idea-add-heading" hidden>
+                <h3 id="idea-add-heading" tabindex="-1"></h3>
+                <p id="idea-add-context" class="idea-note"></p>
+                <fieldset id="idea-add-category-step">
+                  <legend>所属数据分类</legend>
+                  <div id="idea-add-categories"></div>
+                </fieldset>
+                <div id="idea-add-name-step" hidden>
+                  <label id="idea-add-name-label" for="idea-add-name">名称</label>
+                  <input id="idea-add-name" name="node-name" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" aria-invalid="false">
+                  <p id="idea-catalog-status" class="idea-note" role="status"></p>
+                  <div id="idea-catalog-hits"></div>
+                  <fieldset id="idea-add-suggestions" hidden></fieldset>
+                  <p id="idea-add-suggestion-status" class="idea-note" role="status"></p>
+                  <button type="button" id="idea-add-retry" class="idea-text-button" hidden>重试推荐</button>
+                </div>
+                <div id="idea-add-preview" hidden>
+                  <p id="idea-add-preview-path" class="idea-note"></p>
+                  <dl>
+                    <dt id="idea-add-preview-label"></dt>
+                    <dd id="idea-add-preview-name"></dd>
+                  </dl>
+                </div>
+                <div class="idea-bubble-actions">
+                  <button type="submit" id="idea-add-next" class="idea-primary">下一步</button>
+                  <button type="button" id="idea-add-back" hidden>返回修改</button>
+                  <button type="button" id="idea-add-cancel">取消</button>
+                </div>
+              </form>
+              <p id="idea-add-feedback" class="idea-note" role="status"></p>
+            </section>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <div id="idea-chat-composer" class="idea-chat-composer">
+      <form id="idea-form" aria-labelledby="idea-question">
+        <label id="idea-question" for="direction">你想探索什么？</label>
+        <div class="idea-input-frame">
+          <textarea id="direction" name="question" rows="2" enterkeyhint="send" maxlength="600" required placeholder="输入你想查的数据，或描述想做的 APP"></textarea>
+          <div class="idea-composer-bar">
+            <details id="idea-shortcuts" class="idea-disclosure">
+              <summary><span class="idea-a11y-label">更多操作</span></summary>
+              <div class="idea-starters">
+                <div class="idea-examples" role="group" aria-labelledby="idea-model-shortcuts">
+                  <span id="idea-model-shortcuts">打开模型流程图</span>
+                  <button type="button" data-idea-model="tutoring" aria-controls="idea-graph">儿童辅导</button>
+                  <button type="button" data-idea-model="fishing" aria-controls="idea-graph">钓鱼</button>
+                </div>
+                <div class="idea-examples" role="group" aria-labelledby="idea-plan-suggestions">
+                  <span id="idea-plan-suggestions">试一个问题</span>
+                  <button type="button" data-idea-example="我想找水库的位置、库容和水位记录，用来做流域观测">流域观测</button>
+                  <button type="button" data-idea-example="小团队想办一场展会，需要筛选场馆并估算接待能力">小团队策展</button>
+                </div>
+              </div>
+            </details>
+            <small class="idea-note" id="idea-composer-hint">方案保存在个人账户</small>
+            <button class="idea-primary" id="idea-generate" type="submit">用 GLM 生成</button>
+          </div>
+        </div>
+      </form>
+      <p id="idea-status" class="idea-note" role="status"></p>
+    </div>
+  </div>
+
+</section>
+<dialog id="sms-login" aria-labelledby="sms-title">
+
+</dialog>
+<noscript>请启用 JavaScript 以展开交互星图。</noscript>
+</main><footer>浙江公共数据 · 目录与样本预览</footer>
+</body></html>

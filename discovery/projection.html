@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>投屏 · 数据星图</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: #18181b; color: #fafafa; font: 14px/1.4 system-ui }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 4px 12px; color-scheme: dark }
+    select, input { font: inherit; min-height: 32px }
+    input { width: clamp(72px, 12vw, 150px); vertical-align: middle }
+    output { font-variant-numeric: tabular-nums }
+    main { position: relative; flex: 1; min-height: 0; overflow: hidden; background: white }
+    iframe { position: absolute; inset: 0 auto auto 0; border: 0; width: var(--width, 100%); height: var(--height, 100%); transform-origin: top left; scale: var(--x, 1) var(--y, 1) }
+  </style>
+</head>
+<body>
+  <header>
+    <select id="mode" aria-label="投屏比例">
+      <option value="x" selected>宽屏 · 横向压缩</option>
+      <option value="y">窄屏 · 纵向压缩</option>
+      <option value="normal">原始比例</option>
+    </select>
+    <label id="adjust">压至 <input type="range" min="40" max="100" value="64" id="amount"> <output for="amount">64%</output></label>
+  </header>
+  <main><iframe name="atlasProjection" title="数据星图投屏内容"></iframe></main>
+  <script>
+    const frame = document.querySelector('iframe');
+    const mode = document.querySelector('#mode');
+    const amount = document.querySelector('#amount');
+    function calibrate() {
+      const ratio = Number(amount.value) / 100;
+      const x = mode.value === 'x' ? ratio : 1;
+      const y = mode.value === 'y' ? ratio : 1;
+      frame.style.setProperty('--width', (100 / x) + '%');
+      frame.style.setProperty('--height', (100 / y) + '%');
+      frame.style.setProperty('--x', x);
+      frame.style.setProperty('--y', y);
+      document.querySelector('output').value = amount.value + '%';
+      document.querySelector('#adjust').hidden = mode.value === 'normal';
+    }
+    mode.addEventListener('change', calibrate);
+    amount.addEventListener('input', calibrate);
+    calibrate();
+    const page = new URLSearchParams(location.search).get('page') === 'library' ? 'library.html' : 'index.html';
+    frame.src = page + location.hash;
+  </script>
+</body>
+</html>

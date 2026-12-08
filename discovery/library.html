@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" type="image/svg+xml" sizes="any" href="brand-mark.svg?v=20261206-gold">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>行动索引 · 数据星图</title>
+<link rel="stylesheet" href="library.css?v=20261206-1">
+<link rel="stylesheet" href="primary-navigation.css?v=20261208-case-dates">
+<script defer src="account-session.js?v=20261208-auth"></script><script defer src="primary-navigation.js?v=20261206-single-marker"></script>
+<link rel="stylesheet" href="navigation-confirm.css?v=20261206-1"><script defer src="navigation-confirm.js?v=20261206-bottom-nav"></script>
+<script defer src="library-data.js"></script><script defer src="library.js?v=20261206-nav-confirm"></script>
+<link rel="stylesheet" href="palette.css?v=20261207-projection"><script src="palette.js?v=20261206-palette-names"></script>
+<script defer src="account-menu.js?v=20261208-auth"></script>
+</head>
+<body class="library-page">
+<header class="site-header"><script src="site-header.js?v=20261207-projection"></script></header>
+<nav class="sections library-dock" aria-label="主导航"></nav>
+<main id="main">
+<nav class="library-nav" aria-label="研究图册"><a href="index.html#map" data-confirm-navigation>← 返回星图</a><a href="#cases" id="case-tab">数据行动</a><a href="#topics" id="topic-tab">数据主题</a></nav>
+<div class="atlas-heading"><div><h1 id="title" tabindex="-1">行动索引</h1><p id="summary"></p></div></div>
+<form id="controls" role="search">
+<label>搜索<input type="search" id="q" autocomplete="off" placeholder="行动、角色、表名或字段"></label>
+<label id="group-label">场景分类<select id="group"></select></label>
+<label id="tag-label">细分标签<select id="tag"></select></label>
+<label id="action-label">决策动作<select id="action"></select></label>
+<button type="reset">重置</button>
+</form>
+<p id="count" role="status"></p><div id="content"></div>
+<noscript>请启用 JavaScript 查看行动和样本</noscript>
+</main>
+</body>
+</html>
