@@ -40,3 +40,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory discovery
 node discovery/tests/palette-switch.cjs
 node discovery/tests/projection.cjs
 ```
+
+## 数据打标
+
+[目录主题打标 CSV](reference/data/目录主题打标.csv) 覆盖 24,399 条目录和 331 个探索主题。每行以资源 ID 标识一条目录，附上表名、主题 ID、主题名称、与主题中心的余弦相似度及复核标记。相似度低于 0.35 的记录标记为需复核。主题来自项目聚类，用于检索。

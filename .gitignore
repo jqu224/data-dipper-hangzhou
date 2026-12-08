@@ -63,3 +63,10 @@ playwright-report/
 secrets_report.*
 security_report/
 gitleaks.json
+
+# Publish only the catalog topic annotations.
+!/reference/
+/reference/*
+!/reference/data/
+/reference/data/*
+!/reference/data/目录主题打标.csv
